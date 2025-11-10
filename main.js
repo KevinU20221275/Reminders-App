@@ -1,7 +1,10 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, dialog } = require('electron');
 const path = require('path');
+const fs = require('fs').promises;
 
 let mainWindow;
+const DATA_FILE = path.join(__dirname, 'renderer', 'data', 'reminders.json');
+const PREFERENCES_FILE = path.join(__dirname, 'preferences.json');
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -14,7 +17,6 @@ function createWindow() {
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.js')
     },
-    icon: path.join(__dirname, 'renderer', 'assets', 'images', 'icon.png'),
     show: false
   });
 
@@ -24,6 +26,52 @@ function createWindow() {
     mainWindow.show();
   });
 }
+
+// IPC Handlers para recordatorios
+ipcMain.handle('get-reminders', async () => {
+  try {
+    const data = await fs.readFile(DATA_FILE, 'utf-8');
+    return JSON.parse(data);
+  } catch (error) {
+    return [];
+  }
+});
+
+ipcMain.handle('save-reminders', async (event, reminders) => {
+  try {
+    await fs.writeFile(DATA_FILE, JSON.stringify(reminders, null, 2));
+    return { success: true };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
+
+// IPC Handlers para preferencias
+ipcMain.handle('get-preference', async (event, key) => {
+  try {
+    const data = await fs.readFile(PREFERENCES_FILE, 'utf-8');
+    const preferences = JSON.parse(data);
+    return preferences[key];
+  } catch (error) {
+    return null;
+  }
+});
+
+ipcMain.handle('set-preference', async (event, key, value) => {
+  try {
+    let preferences = {};
+    try {
+      const data = await fs.readFile(PREFERENCES_FILE, 'utf-8');
+      preferences = JSON.parse(data);
+    } catch (error) {}
+    
+    preferences[key] = value;
+    await fs.writeFile(PREFERENCES_FILE, JSON.stringify(preferences, null, 2));
+    return { success: true };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
 
 app.whenReady().then(createWindow);
 
