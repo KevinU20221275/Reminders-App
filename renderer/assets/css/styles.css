@@ -289,11 +289,12 @@ body {
     gap: 15px;
 }
 
+/* Recordatorios */
 .reminder-item {
-    background: var(--bg-secondary);
-    border: 2px solid var(--border-color);
+    background: white;
     border-radius: 12px;
     padding: 20px;
+    border: 2px solid var(--border-color);
     transition: all 0.3s;
 }
 
@@ -304,6 +305,106 @@ body {
 
 .reminder-item.completed {
     opacity: 0.6;
+}
+
+.reminder-item.completed .reminder-title {
+    text-decoration: line-through;
+}
+
+.reminder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.reminder-checkbox {
+    position: relative;
+}
+
+.reminder-checkbox input[type="checkbox"] {
+    display: none;
+}
+
+.reminder-checkbox label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--primary-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.reminder-checkbox input:checked + label {
+    background: var(--primary-color);
+    color: white;
+}
+
+.reminder-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.reminder-body {
+    padding-left: 34px;
+}
+
+.reminder-title {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.reminder-description {
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.reminder-meta {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+}
+
+.reminder-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    color: var(--text-secondary);
+}
+
+.reminder-category i {
+    color: var(--primary-color);
+}
+
+.priority-high {
+    border-left: 4px solid var(--danger-color);
+}
+
+.priority-medium {
+    border-left: 4px solid var(--warning-color);
+}
+
+.priority-low {
+    border-left: 4px solid var(--success-color);
+}
+
+.reminder-due.overdue {
+    background: var(--danger-color);
+    color: white;
+}
+
+.reminder-due.due-today {
+    background: var(--warning-color);
+    color: white;
 }
 
 /* Estado vacío */
