@@ -40,3 +40,16 @@ async function saveReminders() {
         return false;
     }
 }
+
+
+// Función temporal de renderizado (se mejorará en Parte 3)
+function renderReminders() {
+    const container = document.getElementById('remindersList');
+    if (!container) return;
+    
+    if (reminders.length === 0) {
+        container.innerHTML = '<p>No hay recordatorios todavía.</p>';
+    } else {
+        container.innerHTML = `<p>Tienes ${reminders.length} recordatorio(s)</p>`;
+    }
+}
