@@ -66,12 +66,20 @@ function applyTheme() {
 
 // Configurar event listeners básicos
 function setupEventListeners() {
+    // Formulario
+    if (reminderForm) {
+        reminderForm.addEventListener('submit', handleFormSubmit);
+    }
+    
     // Tema
     if (darkModeToggle) {
         darkModeToggle.addEventListener('click', toggleTheme);
     }
     
     // Modal
+    if (confirmDeleteBtn) {
+        confirmDeleteBtn.addEventListener('click', confirmDelete);
+    }
     if (cancelDeleteBtn) {
         cancelDeleteBtn.addEventListener('click', closeDeleteModal);
     }
@@ -81,7 +89,7 @@ function setupEventListeners() {
     
     // Cancelar edición
     if (cancelBtn) {
-        cancelBtn.addEventListener('click', cancelEdit);
+        cancelBtn.addEventListener('click', resetForm);
     }
 }
 
