@@ -5,15 +5,189 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recordatorios App</title>
     <link rel="stylesheet" href="../assets/css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
     <div class="main-container">
-        <h1>Aplicación de Recordatorios</h1>
-        <div id="app">
-            <div id="remindersList"></div>
+        <!-- Barra lateral con formulario -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Nuevo Recordatorio</h2>
+                <button class="btn-icon" id="toggleSidebar" title="Ocultar formulario">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            
+            <form id="reminderForm">
+                <div class="form-group">
+                    <label for="title">
+                        <i class="fas fa-heading"></i> Título *
+                    </label>
+                    <input type="text" id="title" required placeholder="Ej: Reunión con el equipo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">
+                        <i class="fas fa-align-left"></i> Descripción
+                    </label>
+                    <textarea id="description" rows="3" placeholder="Añade más detalles..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">
+                        <i class="fas fa-folder"></i> Categoría *
+                    </label>
+                    <select id="category" required>
+                        <option value="personal">Personal</option>
+                        <option value="trabajo">Trabajo</option>
+                        <option value="estudio">Estudio</option>
+                        <option value="salud">Salud</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority">
+                        <i class="fas fa-flag"></i> Prioridad *
+                    </label>
+                    <select id="priority" required>
+                        <option value="baja">Baja</option>
+                        <option value="media" selected>Media</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dueDate">
+                        <i class="fas fa-calendar"></i> Fecha límite
+                    </label>
+                    <input type="text" id="dueDate" placeholder="dd/mm/yyyy hh:mm" readonly>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-plus"></i> Agregar
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                </div>
+            </form>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="content">
+            <!-- Encabezado -->
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="btn-icon" id="showSidebarBtn" style="display: none;">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <h1><i class="fas fa-bell"></i> Mis Recordatorios</h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon" id="darkModeToggle" title="Cambiar tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Barra de búsqueda -->
+            <div class="search-bar">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Buscar recordatorios...">
+                <button class="btn-icon clear-search" id="clearSearch" style="display: none;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filters">
+                <select id="filterCategory" class="filter-select">
+                    <option value="">Todas las categorías</option>
+                    <option value="personal">Personal</option>
+                    <option value="trabajo">Trabajo</option>
+                    <option value="estudio">Estudio</option>
+                    <option value="salud">Salud</option>
+                    <option value="otro">Otro</option>
+                </select>
+                
+                <select id="filterStatus" class="filter-select">
+                    <option value="">Todos los estados</option>
+                    <option value="pending">Pendientes</option>
+                    <option value="completed">Completados</option>
+                </select>
+                
+                <select id="sortBy" class="filter-select">
+                    <option value="newest">Más recientes</option>
+                    <option value="oldest">Más antiguos</option>
+                    <option value="priority">Por prioridad</option>
+                    <option value="dueDate">Por fecha límite</option>
+                </select>
+                
+                <button class="btn btn-secondary btn-sm" id="clearFilters">
+                    <i class="fas fa-filter-circle-xmark"></i> Limpiar filtros
+                </button>
+            </div>
+
+            <!-- Estadísticas -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <i class="fas fa-list-check"></i>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalReminders">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-info">
+                        <span class="stat-value" id="pendingReminders">0</span>
+                        <span class="stat-label">Pendientes</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-circle-check"></i>
+                    <div class="stat-info">
+                        <span class="stat-value" id="completedReminders">0</span>
+                        <span class="stat-label">Completados</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de recordatorios -->
+            <div class="reminders-container">
+                <div id="remindersList"></div>
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No hay recordatorios</h3>
+                    <p>Comienza creando tu primer recordatorio</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-trash-alt"></i> Confirmar eliminación</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que quieres eliminar el recordatorio?</p>
+                <p class="reminder-title" id="modalReminderTitle"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDelete">Cancelar</button>
+                <button class="btn btn-danger" id="confirmDelete">Eliminar</button>
+            </div>
         </div>
     </div>
 
+    <!-- Scripts -->
     <script src="../js/variables.js"></script>
     <script src="../js/storage.js"></script>
     <script src="../js/init.js"></script>
