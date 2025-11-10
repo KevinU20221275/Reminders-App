@@ -1,0 +1,16 @@
+{
+  "name": "reminders-app",
+  "version": "1.0.0",
+  "description": "Una aplicación simple de recordatorios con Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev":"electron . --enable-logging"
+  },
+  "keywords": [],
+  "author": "Kevin Antonio Montano Aquino",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^39.1.1"
+  }
+}
