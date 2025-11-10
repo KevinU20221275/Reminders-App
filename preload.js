@@ -1,8 +1,8 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('electronAPI', {
-  saveData: (data) => ipcRenderer.invoke('save-data', data),
-  loadData: () => ipcRenderer.invoke('load-data'),
-  exportData: () => ipcRenderer.invoke('export-data'),
-  importData: () => ipcRenderer.invoke('import-data')
+  getReminders: () => ipcRenderer.invoke('get-reminders'),
+  saveReminders: (reminders) => ipcRenderer.invoke('save-reminders', reminders),
+  getPreference: (key) => ipcRenderer.invoke('get-preference', key),
+  setPreference: (key, value) => ipcRenderer.invoke('set-preference', key, value)
 });
