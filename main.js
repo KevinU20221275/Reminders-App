@@ -37,13 +37,44 @@ ipcMain.handle('get-reminders', async () => {
   }
 });
 
-ipcMain.handle('save-reminders', async (event, reminders) => {
-  try {
-    await fs.writeFile(DATA_FILE, JSON.stringify(reminders, null, 2));
-    return { success: true };
-  } catch (error) {
-    return { success: false, error: error.message };
+// IPC Handlers para recordatorios
+ipcMain.handle('save-reminder', async (event, reminder) => {
+  const reminders = await loadReminders();
+  reminder.id = Date.now().toString();
+  reminder.createdAt = new Date().toISOString();
+  reminder.completed = false;
+  reminders.push(reminder);
+  const success = await saveReminders(reminders);
+  return success ? reminder : null;
+});
+
+
+ipcMain.handle('update-reminder', async (event, updatedReminder) => {
+  const reminders = await loadReminders();
+  const index = reminders.findIndex(r => r.id === updatedReminder.id);
+  if (index !== -1) {
+    reminders[index] = { ...reminders[index], ...updatedReminder };
+    const success = await saveReminders(reminders);
+    return success ? reminders[index] : null;
   }
+  return null;
+});
+
+ipcMain.handle('delete-reminder', async (event, id) => {
+  const reminders = await loadReminders();
+  const filtered = reminders.filter(r => r.id !== id);
+  return await saveReminders(filtered);
+});
+
+ipcMain.handle('toggle-reminder', async (event, id) => {
+  const reminders = await loadReminders();
+  const index = reminders.findIndex(r => r.id === id);
+  if (index !== -1) {
+    reminders[index].completed = !reminders[index].completed;
+    const success = await saveReminders(reminders);
+    return success ? reminders[index] : null;
+  }
+  return null;
 });
 
 // IPC Handlers para preferencias
