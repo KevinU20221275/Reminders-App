@@ -33,3 +33,25 @@ lerna-debug.log*
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+# Electron build directories
+/build
+/out
+/release
+/dist_electron
+/electron-build
+/app-release
+/app-builds
+
+# Installs / Binaries
+*.exe
+*.dll
+*.deb
+*.rpm
+*.AppImage
+*.dmg
+*.snap
+*.msi
+
+# Packaging cache
+/.cache
