@@ -61,7 +61,50 @@
                     <label for="dueDate">
                         <i class="fas fa-calendar"></i> Fecha límite
                     </label>
-                    <input type="text" id="dueDate" placeholder="dd/mm/yyyy hh:mm" readonly>
+                    <div class="date-field-container">
+                        <input type="text" id="dueDate" placeholder="dd/mm/yyyy hh:mm" readonly autocomplete="off">
+                        
+                        <!-- Popup del calendario -->
+                        <div class="calendar-popup" id="calendarPopup">
+                            <div class="calendar-header">
+                                <button type="button" class="calendar-nav" id="prevMonth">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <span class="calendar-title" id="calendarTitle"></span>
+                                <button type="button" class="calendar-nav" id="nextMonth">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="calendar-weekdays">
+                                <div class="calendar-weekday">Dom</div>
+                                <div class="calendar-weekday">Lun</div>
+                                <div class="calendar-weekday">Mar</div>
+                                <div class="calendar-weekday">Mié</div>
+                                <div class="calendar-weekday">Jue</div>
+                                <div class="calendar-weekday">Vie</div>
+                                <div class="calendar-weekday">Sáb</div>
+                            </div>
+                            
+                            <div class="calendar-days" id="calendarDays"></div>
+                            
+                            <div class="calendar-time">
+                                <div class="time-inputs">
+                                    <input type="number" id="hourInput" min="1" max="12" placeholder="09" maxlength="2">
+                                    <span>:</span>
+                                    <input type="number" id="minuteInput" min="0" max="59" placeholder="00" maxlength="2">
+                                    <select id="ampmSelect">
+                                        <option value="AM">AM</option>
+                                        <option value="PM">PM</option>
+                                    </select>
+                                </div>
+                                <div class="calendar-actions">
+                                    <button type="button" class="calendar-btn clear-btn" id="clearDate">Limpiar</button>
+                                    <button type="button" class="calendar-btn confirm-btn" id="confirmDate">Confirmar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 
                 <div class="form-actions">
@@ -190,8 +233,10 @@
     <!-- Scripts -->
     <script src="../js/variables.js"></script>
     <script src="../js/storage.js"></script>
+    <script src="../js/calendar.js"></script>
     <script src="../js/core.js"></script>
     <script src="../js/formHandlers.js"></script>
+    <script src="../js/eventListeners.js"></script>
     <script src="../js/init.js"></script>
 </body>
 </html>

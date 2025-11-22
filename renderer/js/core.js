@@ -101,6 +101,20 @@ function renderReminders() {
     if (filtered.length === 0) {
         remindersList.style.display = 'none';
         emptyState.style.display = 'block';
+
+        // Actualizar mensaje según contexto
+        const hasSearch = searchInput && searchInput.value.trim();
+        const hasFilters = document.getElementById('filterCategory')?.value || 
+                          document.getElementById('filterStatus')?.value;
+        
+        if (hasSearch || hasFilters) {
+            emptyState.querySelector('h3').textContent = 'No se encontraron resultados';
+            emptyState.querySelector('p').textContent = 'Intenta con otros filtros o búsqueda';
+        } else {
+            emptyState.querySelector('h3').textContent = 'No hay recordatorios';
+            emptyState.querySelector('p').textContent = 'Comienza creando tu primer recordatorio';
+        }
+        
         return;
     }
     
@@ -223,4 +237,103 @@ function escapeHtml(text) {
 // Mostrar notificación
 function showNotification(message, type = 'info') {
     console.log(`[${type.toUpperCase()}] ${message}`);
+}
+
+
+// ===========================================
+// BÚSQUEDA Y FILTROS
+// ===========================================
+
+// Manejar búsqueda
+function handleSearch() {
+    const searchTerm = searchInput.value.trim();
+    
+    if (searchTerm) {
+        clearSearchBtn.style.display = 'block';
+    } else {
+        clearSearchBtn.style.display = 'none';
+    }
+    
+    renderReminders();
+}
+
+// Limpiar búsqueda
+function clearSearch() {
+    searchInput.value = '';
+    clearSearchBtn.style.display = 'none';
+    renderReminders();
+}
+
+// Limpiar todos los filtros
+function clearAllFilters() {
+    // Limpiar búsqueda
+    if (searchInput) {
+        searchInput.value = '';
+        if (clearSearchBtn) {
+            clearSearchBtn.style.display = 'none';
+        }
+    }
+    
+    // Restablecer filtros
+    const filterCategory = document.getElementById('filterCategory');
+    const filterStatus = document.getElementById('filterStatus');
+    const sortBy = document.getElementById('sortBy');
+    
+    if (filterCategory) filterCategory.value = '';
+    if (filterStatus) filterStatus.value = '';
+    if (sortBy) sortBy.value = 'newest';
+    
+    renderReminders();
+    showNotification('Filtros limpiados', 'info');
+}
+
+// Obtener recordatorios filtrados (actualizar esta función)
+function getFilteredReminders() {
+    const categoryFilter = document.getElementById('filterCategory')?.value || '';
+    const statusFilter = document.getElementById('filterStatus')?.value || '';
+    const sortBy = document.getElementById('sortBy')?.value || 'newest';
+    const searchTerm = searchInput?.value.toLowerCase().trim() || '';
+    
+    // Aplicar filtros
+    let filtered = reminders.filter(reminder => {
+        // Filtro por categoría
+        const categoryMatch = !categoryFilter || reminder.category === categoryFilter;
+        
+        // Filtro por estado
+        let statusMatch = true;
+        if (statusFilter === 'pending') {
+            statusMatch = !reminder.completed;
+        } else if (statusFilter === 'completed') {
+            statusMatch = reminder.completed;
+        }
+        
+        // Filtro por búsqueda
+        const searchMatch = !searchTerm || 
+            reminder.title.toLowerCase().includes(searchTerm) ||
+            (reminder.description && reminder.description.toLowerCase().includes(searchTerm)) ||
+            reminder.category.toLowerCase().includes(searchTerm);
+        
+        return categoryMatch && statusMatch && searchMatch;
+    });
+    
+    // Aplicar ordenamiento
+    filtered.sort((a, b) => {
+        switch(sortBy) {
+            case 'oldest':
+                return new Date(a.createdAt) - new Date(b.createdAt);
+            case 'priority':
+                const priorityOrder = { 'alta': 3, 'media': 2, 'baja': 1 };
+                return priorityOrder[b.priority] - priorityOrder[a.priority];
+            case 'dueDate':
+                if (!a.dueDate && !b.dueDate) return 0;
+                if (!a.dueDate) return 1;
+                if (!b.dueDate) return -1;
+                return new Date(a.dueDate) - new Date(b.dueDate);
+            case 'newest':
+            default:
+                return new Date(b.createdAt) - new Date(a.createdAt);
+        }
+    });
+    
+    return filtered;
 }

@@ -27,6 +27,33 @@ function createWindow() {
   });
 }
 
+// Cargar recordatorios desde archivo JSON
+async function loadReminders() {
+  try {
+    const data = await fs.readFile(DATA_FILE, 'utf-8');
+    return JSON.parse(data);
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      // Si el archivo no existe, devolver lista vacía
+      return [];
+    }
+    console.error('Error cargando recordatorios:', error);
+    return [];
+  }
+}
+
+
+// Guardar recordatorios en archivo JSON
+async function saveReminders(reminders) {
+  try {
+    await fs.writeFile(DATA_FILE, JSON.stringify(reminders, null, 2));
+    return true;
+  } catch (error) {
+    console.error('Error guardando recordatorios:', error);
+    return false;
+  }
+}
+
 // IPC Handlers para recordatorios
 ipcMain.handle('get-reminders', async () => {
   try {

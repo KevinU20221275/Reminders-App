@@ -45,6 +45,8 @@ async function initApp() {
     
     // Configurar event listeners
     setupEventListeners();
+
+    renderReminders();
     
     console.log('Aplicación iniciada correctamente');
 }
