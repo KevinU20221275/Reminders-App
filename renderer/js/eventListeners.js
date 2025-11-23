@@ -60,6 +60,11 @@ function setupEventListeners() {
     
     // Atajos de teclado
     document.addEventListener('keydown', handleKeyboardShortcuts);
+
+    // Inicializar calendario
+    setTimeout(() => {
+        initializeCustomCalendar();
+    }, 100);
 }
 
 // Manejar atajos de teclado
